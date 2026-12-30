@@ -1,0 +1,87 @@
+{
+  "assay_type": "enzyme_stability",
+  "deck": {
+    "labware": {
+      "slot-1": "plate-96-well",
+      "slot-2": "reagent-reservoir-12",
+      "slot-3": "tip-rack-200ul"
+    },
+    "reagents": {
+      "buffer": "A2",
+      "enzyme-stock": "A1"
+    },
+    "tip_racks": [
+      "tip-rack-200ul"
+    ]
+  },
+  "lineage": {
+    "campaign_id": "enzyme-stability-campaign-001",
+    "sample_id": "sample-001"
+  },
+  "protocol_id": "enzyme-stability-v1",
+  "qc_gates": [
+    {
+      "metric": "stability_score",
+      "min": 0.3,
+      "on_fail": "hold"
+    },
+    {
+      "max": 45.0,
+      "metric": "temperature_celsius",
+      "min": 30.0,
+      "on_fail": "hold"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "steps": [
+    {
+      "dest_well": "B1",
+      "op": "liquid_transfer",
+      "reagent_id": "enzyme-stock",
+      "source_well": "A1",
+      "step_id": "dispense-enzyme",
+      "volume_ul": 25
+    },
+    {
+      "dest_well": "B1",
+      "op": "liquid_transfer",
+      "reagent_id": "buffer",
+      "source_well": "A2",
+      "step_id": "dispense-buffer",
+      "volume_ul": 75
+    },
+    {
+      "cycles": 3,
+      "op": "mix",
+      "step_id": "mix-well",
+      "volume_ul": 50,
+      "well": "B1"
+    },
+    {
+      "duration_s": 3600,
+      "op": "incubate",
+      "step_id": "incubate",
+      "temperature_celsius": 37.0
+    },
+    {
+      "channel": "fluorescence",
+      "op": "assay_read",
+      "step_id": "read-stability",
+      "well": "B1"
+    }
+  ],
+  "stop_conditions": [
+    {
+      "kind": "target_score",
+      "value": 0.95
+    },
+    {
+      "kind": "no_improvement_cycles",
+      "value": 3
+    },
+    {
+      "kind": "max_cycles",
+      "value": 12
+    }
+  ]
+}
