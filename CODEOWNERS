@@ -1,0 +1,8 @@
+# Safety-critical files require owner review.
+SAFETY.md @alexander-padalka
+.github/workflows/ @alexander-padalka
+projects/protein-expression/src/protein_expression/sim.py @alexander-padalka
+projects/assay-quality/src/assay_quality/sim.py @alexander-padalka
+projects/lab-automation-adapters/src/lab_automation_adapters/sim.py @alexander-padalka
+projects/biosensor-design/src/biosensor_design/sim.py @alexander-padalka
+projects/fermentation-optimization/src/fermentation_optimization/sim.py @alexander-padalka

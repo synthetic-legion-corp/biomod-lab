@@ -16,12 +16,29 @@ ledger, or safety core, and it contains no Legion OS or defense material.
 Simulation here is explicit and seeded; it is never hardware control and
 never a substitute for hardware or wet-lab validation.
 
+## Projects
+
+Six branches, each simulation only with its own docs, schemas,
+example, code, and tests under `projects/`:
+
+- Enzyme stability — the core above (IR, validator, simulation workcell).
+- `projects/protein-expression/` — expression condition search over host/temperature/induction. See its [README](projects/protein-expression/README.md).
+- `projects/assay-quality/` — plate QC: Z-prime, CV, edge effects, pass/fail gates. See its [README](projects/assay-quality/README.md).
+- `projects/lab-automation-adapters/` — simulated liquid-handler/plate-reader adapters, interlocks, hash-chained telemetry. See its [README](projects/lab-automation-adapters/README.md).
+- `projects/biosensor-design/` — dose-response design: LOD, dynamic range, specificity panel. See its [README](projects/biosensor-design/README.md).
+- `projects/fermentation-optimization/` — fed-batch condition search over temperature/pH/oxygen/feed. See its [README](projects/fermentation-optimization/README.md).
+
 ## Run
 
 ```sh
 PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m biomod_lab.cli validate examples/enzyme_stability_protocol.json
 PYTHONPATH=src python -m biomod_lab.cli simulate examples/enzyme_stability_protocol.json --seed 42
+PYTHONPATH=src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src python -m unittest discover -s projects/protein-expression/tests -v
+PYTHONPATH=src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src python -m unittest discover -s projects/assay-quality/tests -v
+PYTHONPATH=src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src python -m unittest discover -s projects/lab-automation-adapters/tests -v
+PYTHONPATH=src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src python -m unittest discover -s projects/biosensor-design/tests -v
+PYTHONPATH=src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src python -m unittest discover -s projects/fermentation-optimization/tests -v
 ```
 
 ## Status / license
