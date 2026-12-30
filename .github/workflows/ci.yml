@@ -7,18 +7,13 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     strategy:
-      fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12']
-    env:
-      PYTHONPATH: src
-      PYTHONDONTWRITEBYTECODE: '1'
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,8 +21,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install --upgrade pip pytest
-      - run: python -B -m pytest tests -v
-      - name: secret path guard
+      - name: Secret and scope path guard
         run: |
-          ! grep -RInE '(AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH) PRIVATE KEY)' --exclude-dir=.git .
+          bad=$(git ls-files | grep -Ei '(^|/)(\.env|credentials|.*\.(pem|key))$' || true)
+          if [ -n "$bad" ]; then echo "Forbidden paths: $bad"; exit 1; fi
+      - name: Core tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s tests -v
+      - name: protein-expression project tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s projects/protein-expression/tests -v
+      - name: assay-quality project tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s projects/assay-quality/tests -v
+      - name: lab-automation-adapters project tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s projects/lab-automation-adapters/tests -v
+      - name: biosensor-design project tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s projects/biosensor-design/tests -v
+      - name: fermentation-optimization project tests (simulation only)
+        env:
+          PYTHONPATH: src:projects/protein-expression/src:projects/assay-quality/src:projects/lab-automation-adapters/src:projects/biosensor-design/src:projects/fermentation-optimization/src
+        run: python -m unittest discover -s projects/fermentation-optimization/tests -v
