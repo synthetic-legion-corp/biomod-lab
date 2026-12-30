@@ -1,0 +1,16 @@
+{
+  "ec50_values": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "hill_values": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "project": "biosensor-design",
+  "seed": 42,
+  "simulation_only": true
+}
