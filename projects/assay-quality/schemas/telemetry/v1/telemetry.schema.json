@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "passed": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "assay-quality-result/v1"
+    },
+    "simulation_only": {
+      "const": true
+    },
+    "z_prime": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "simulation_only"
+  ],
+  "title": "Assay quality result",
+  "type": "object"
+}
