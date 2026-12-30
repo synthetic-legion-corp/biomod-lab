@@ -1,0 +1,15 @@
+{
+  "ph_values": [
+    6.0,
+    6.8,
+    7.4
+  ],
+  "project": "fermentation-optimization",
+  "seed": 42,
+  "simulation_only": true,
+  "temperatures_c": [
+    28,
+    32,
+    36
+  ]
+}
