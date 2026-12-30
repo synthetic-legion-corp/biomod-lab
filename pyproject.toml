@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomod-lab"
+version = "1.0.0"
+description = "BioMod Lab open-core: BioMod IR v1 validator, schemas, deterministic simulation"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+authors = [{name = "Alexander Padalka / Synthetic Legion Corp"}]
+license = {text = "Apache-2.0"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
