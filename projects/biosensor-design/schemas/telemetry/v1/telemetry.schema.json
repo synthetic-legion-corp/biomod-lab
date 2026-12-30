@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "ec50": {
+      "type": "number"
+    },
+    "lod": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "biosensor-design-result/v1"
+    },
+    "simulation_only": {
+      "const": true
+    },
+    "specificity": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "simulation_only"
+  ],
+  "title": "Biosensor design result",
+  "type": "object"
+}
