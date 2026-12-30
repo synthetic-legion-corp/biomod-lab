@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "fermentation-run-result/v1"
+    },
+    "score": {
+      "type": "number"
+    },
+    "simulation_only": {
+      "const": true
+    },
+    "titre_g_l": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "simulation_only"
+  ],
+  "title": "Fermentation run result",
+  "type": "object"
+}
