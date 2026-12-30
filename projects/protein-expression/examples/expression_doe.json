@@ -1,0 +1,17 @@
+{
+  "hosts": [
+    "ecoli",
+    "yeast",
+    "cell_free"
+  ],
+  "project": "protein-expression",
+  "seed": 42,
+  "simulation_only": true,
+  "temperatures_c": [
+    16,
+    20,
+    25,
+    30,
+    37
+  ]
+}
