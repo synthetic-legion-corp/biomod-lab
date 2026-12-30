@@ -1,0 +1,6 @@
+{
+  "project": "assay-quality",
+  "quality_scenario": "good",
+  "seed": 42,
+  "simulation_only": true
+}
