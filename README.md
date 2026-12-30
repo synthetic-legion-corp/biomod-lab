@@ -1,3 +1,5 @@
+![Synthetic Legion](assets/synthetic-legion-logo.png)
+
 # BioMod Lab (open-core) v1.0
 
 Owner: Alexander Padalka / Synthetic Legion Corp.
