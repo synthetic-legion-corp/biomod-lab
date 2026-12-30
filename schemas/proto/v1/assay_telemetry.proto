@@ -1,0 +1,3 @@
+syntax="proto3";
+package biomod.v1;
+message AssayTelemetry { string schema_version=1; string run_id=2; uint64 sim_seed=3; string instrument_id=4; string adapter_type=5; map<string,double> metrics=6; double temperature_celsius=7; }
