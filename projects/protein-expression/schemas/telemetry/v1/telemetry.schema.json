@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "host": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "protein-expression-result/v1"
+    },
+    "simulation_only": {
+      "const": true
+    },
+    "soluble_fraction": {
+      "type": "number"
+    },
+    "yield_mg_l": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "simulation_only"
+  ],
+  "title": "Protein expression condition result",
+  "type": "object"
+}
