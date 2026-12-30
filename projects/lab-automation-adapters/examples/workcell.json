@@ -1,0 +1,12 @@
+{
+  "project": "lab-automation-adapters",
+  "seed": 42,
+  "simulation_only": true,
+  "volume_ul": 50.0,
+  "wells": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ]
+}
